@@ -22,7 +22,7 @@
 
 ## Установка и запуск
 ```bash
-git clone https://github.com/ТВОЙ_ЛОГИН/fertilizer_calc.git
+git clone https://github.com/shebetovdanil-a11y/fertilizer_calc.git
 cd fertilizer_calc
 python -m venv .venv
 .venv\Scripts\activate      # Windows
