@@ -35,4 +35,4 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run tests
-        run: xvfb-run -a pytest -vgit add conftest.py .github/workflows/tests.yml
+        run: xvfb-run -a pytest -v
