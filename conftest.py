@@ -3,15 +3,15 @@ import os
 import sys
 from pathlib import Path
 
-if os.name == 'nt':
+if os.name != 'nt':
+    os.environ['QT_QPA_PLATFORM'] = 'offscreen'
+    os.environ.pop('QT_QPA_PLATFORM_PLUGIN_PATH', None)
+    os.environ.pop('QT_PLUGIN_PATH', None)
+else:
     os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
     _qt_plugins = Path(sys.prefix) / 'Lib' / 'site-packages' / 'PyQt5' / 'Qt5' / 'plugins'
     os.environ['QT_QPA_PLATFORM_PLUGIN_PATH'] = str(_qt_plugins / 'platforms')
     os.environ['QT_PLUGIN_PATH'] = str(_qt_plugins)
-else:
-    os.environ.pop('QT_QPA_PLATFORM_PLUGIN_PATH', None)
-    os.environ.pop('QT_PLUGIN_PATH', None)
-    os.environ['QT_QPA_PLATFORM'] = 'xcb'
 
 import pytest
 from PyQt5.QtWidgets import QApplication
