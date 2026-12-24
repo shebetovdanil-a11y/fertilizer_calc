@@ -1,0 +1,35 @@
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Сборочные артефакты
+build/
+dist/
+*.spec
+
+# Временные файлы Qt
+*.qmlc
+*.jsc
+*.rcc
+
+# Логи и системные файлы
+*.log
+.DS_Store
+Thumbs.db
+
+# Файлы IDE
+.idea/
+.vscode/
+*.swp
+
+# Локальные базы данных
+*.db
+*.sqlite
+*.sqlite3
