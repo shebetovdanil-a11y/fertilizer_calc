@@ -4,7 +4,9 @@ import sys
 from pathlib import Path
 
 if os.name != 'nt':
-    os.environ['QT_QPA_PLATFORM'] = 'offscreen'
+    os.environ['QT_QPA_PLATFORM'] = 'minimal'
+    os.environ['QT_XCB_GL_INTEGRATION'] = 'none'
+    os.environ['LIBGL_ALWAYS_SOFTWARE'] = '1'
     os.environ.pop('QT_QPA_PLATFORM_PLUGIN_PATH', None)
     os.environ.pop('QT_PLUGIN_PATH', None)
 else:
