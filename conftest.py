@@ -1,9 +1,9 @@
+import gc
 import os
 import sys
 from pathlib import Path
 
 os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
-os.environ.setdefault('QT_OPENGL', 'software')
 
 if os.name == 'nt':
     _qt_plugins = Path(sys.prefix) / 'Lib' / 'site-packages' / 'PyQt5' / 'Qt5' / 'plugins'
@@ -16,7 +16,23 @@ from PyQt5.QtWidgets import QApplication
 
 @pytest.fixture(scope='session', autouse=True)
 def qapp():
-    return QApplication.instance() or QApplication([])
+    app = QApplication.instance() or QApplication([])
+    yield app
+    for w in list(app.topLevelWidgets()):
+        w.close()
+        w.deleteLater()
+    app.processEvents()
+    gc.collect()
+
+
+@pytest.fixture(autouse=True)
+def cleanup_widgets(qapp):
+    yield
+    for w in list(qapp.topLevelWidgets()):
+        w.close()
+        w.deleteLater()
+    qapp.processEvents()
+    gc.collect()
 
 
 @pytest.fixture(autouse=True)
